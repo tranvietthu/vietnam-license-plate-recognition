@@ -15,7 +15,12 @@ runs/
 *.mp4
 *.avi
 
-
+kernel.errors.txt
 .env
 .vscode/
 .ipynb_checkpoints/
+*.log
+
+.pytest_cache/
+.coverage
+htmlcov/
