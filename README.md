@@ -1,4 +1,5 @@
 # 🚗 Vietnam License Plate Recognition (LPR)
+[![Automated Unit Tests](https://github.com/tranvietthu/vietnam-license-plate-recognition/actions/workflows/tests.yml/badge.svg)](https://github.com/tranvietthu/vietnam-license-plate-recognition/actions/workflows/tests.yml)
 
 Hệ thống nhận diện và đọc biển số xe Việt Nam theo thời gian thực, được thiết kế theo kiến trúc 2 giai đoạn (Detection + OCR) và tối ưu hóa để chạy mượt trên môi trường **CPU-only (Edge / Low-resource devices)** sử dụng **YOLO11**, **RapidOCR (ONNX Runtime)** và **Streamlit**.
 
