@@ -1,0 +1,22 @@
+{
+    "operating_system": "Windows",
+    "python_version": "3.12.10",
+    "ultralytics_version": "8.4.219",
+    "pytorch_version": "2.15.0+cpu",
+    "device": "cpu",
+    "cuda_available": false,
+    "dependency_check": "passed",
+    "model_architecture": "YOLO11n",
+    "model_formats": [
+        "PyTorch",
+        "ONNX",
+        "OpenVINO"
+    ],
+    "dataset": {
+        "train": 704,
+        "validation": 200,
+        "test": 101,
+        "total": 1005
+    },
+    "model_evaluation_status": "not_evaluated"
+}
