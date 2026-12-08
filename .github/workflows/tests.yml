@@ -34,3 +34,4 @@ jobs:
           --cov=evaluation.metrics
           --cov=evaluation.text_metrics
           --cov-report=term-missing
+          --cov=evaluation.benchmark_metrics
