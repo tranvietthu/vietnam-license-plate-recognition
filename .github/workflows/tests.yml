@@ -1,0 +1,36 @@
+name: Automated Unit Tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest pytest-cov
+
+      - name: Run unit tests
+        run: python -m pytest tests/ -v
+
+      - name: Generate coverage report
+        run: >
+          python -m pytest tests/
+          --cov=src.normalization
+          --cov=evaluation.metrics
+          --cov=evaluation.text_metrics
+          --cov-report=term-missing
