@@ -14,11 +14,7 @@ def edit_distance(reference: str, prediction: str) -> int:
         for j in range(1, n + 1):
             cost = int(reference[i - 1] != prediction[j - 1])
 
-            dp[i][j] = min(
-                dp[i - 1][j] + 1,
-                dp[i][j - 1] + 1,
-                dp[i - 1][j - 1] + cost
-            )
+            dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost)
 
     return dp[m][n]
 
@@ -41,10 +37,7 @@ def evaluate_text(references, predictions):
         "total_samples": total,
         "correct_samples": correct,
         "exact_match_accuracy": correct / total if total else None,
-        "cer": (
-            total_errors / total_characters
-            if total_characters else None
-        )
+        "cer": (total_errors / total_characters if total_characters else None),
     }
 
 

@@ -1,14 +1,10 @@
 import pytest
 
-from evaluation.benchmark_metrics import (
-    calculate_benchmark_metrics
-)
+from evaluation.benchmark_metrics import calculate_benchmark_metrics
 
 
 def test_normal_latencies():
-    result = calculate_benchmark_metrics(
-        [90, 95, 100, 105, 110]
-    )
+    result = calculate_benchmark_metrics([90, 95, 100, 105, 110])
 
     assert result["samples"] == 5
     assert result["mean_ms"] == 100
@@ -30,13 +26,7 @@ def test_empty_latencies():
 
 
 @pytest.mark.parametrize(
-    "values",
-    [
-        [0, 100],
-        [-10, 100],
-        [float("nan")],
-        [float("inf")]
-    ]
+    "values", [[0, 100], [-10, 100], [float("nan")], [float("inf")]]
 )
 def test_invalid_latencies(values):
     with pytest.raises(ValueError):

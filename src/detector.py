@@ -1,10 +1,13 @@
-import cv2
 import numpy as np
 from ultralytics import YOLO
 
 
 class LicensePlateDetector:
-    def __init__(self, model_path: str = "weights/best_openvino_model", conf_threshold: float = 0.4):
+    def __init__(
+        self,
+        model_path: str = "weights/best_openvino_model",
+        conf_threshold: float = 0.4,
+    ):
         """
         Khởi tạo model YOLO. Mặc định dùng OpenVINO để tối ưu tốc độ trên CPU Intel.
         """
@@ -30,10 +33,8 @@ class LicensePlateDetector:
 
             crop = image[y1:y2, x1:x2]
             if crop.size > 0:
-                detections.append({
-                    "bbox": [x1, y1, x2, y2],
-                    "conf": conf,
-                    "crop": crop
-                })
+                detections.append(
+                    {"bbox": [x1, y1, x2, y2], "conf": conf, "crop": crop}
+                )
 
         return detections

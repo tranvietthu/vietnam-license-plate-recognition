@@ -6,9 +6,7 @@ def calculate_metrics(tp: int, fp: int, fn: int) -> dict:
     recall = tp / (tp + fn) if tp + fn else 0.0
 
     f1_score = (
-        2 * precision * recall / (precision + recall)
-        if precision + recall
-        else 0.0
+        2 * precision * recall / (precision + recall) if precision + recall else 0.0
     )
 
     return {
@@ -19,11 +17,7 @@ def calculate_metrics(tp: int, fp: int, fn: int) -> dict:
 
 
 if __name__ == "__main__":
-    result = calculate_metrics(
-        tp=90,
-        fp=5,
-        fn=10
-    )
+    result = calculate_metrics(tp=90, fp=5, fn=10)
 
     for name, value in result.items():
         print(f"{name}: {value:.4f}")
