@@ -1,0 +1,9 @@
+{
+    "precision": 1.0,
+    "recall": 1.0,
+    "map50": 1.0,
+    "map50_95": 0.774,
+    "total_images": 200,
+    "source": "Existing training notebook",
+    "rounded": true
+}
