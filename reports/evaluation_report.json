@@ -1,0 +1,32 @@
+{
+    "dataset": {
+        "train_images": 704,
+        "validation_images": 200,
+        "test_images": 101,
+        "total_images": 1005,
+        "exact_duplicate_groups": 0,
+        "cross_split_duplicate_groups": 0
+    },
+    "validation_metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "map50": 1.0,
+        "map50_95": 0.774,
+        "source": "Existing training notebook",
+        "rounded": true
+    },
+    "test_metrics": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "map50": null,
+        "map50_95": null,
+        "status": "not_evaluated"
+    },
+    "unit_tests": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "source": "Previous pytest run"
+    }
+}
