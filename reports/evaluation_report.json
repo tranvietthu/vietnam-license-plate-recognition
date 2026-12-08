@@ -1,32 +1,89 @@
 {
+    "generated_at": "2026-12-08T13:02:22.517581+00:00",
+    "environment": {
+        "operating_system": "Windows",
+        "python_version": "3.12.10",
+        "ultralytics_version": "8.4.219",
+        "pytorch_version": "2.15.0+cpu",
+        "device": "cpu",
+        "cuda_available": false,
+        "dependency_check": "passed",
+        "model_architecture": "YOLO11n",
+        "model_formats": [
+            "PyTorch",
+            "ONNX",
+            "OpenVINO"
+        ],
+        "dataset": {
+            "train": 704,
+            "validation": 200,
+            "test": 101,
+            "total": 1005
+        },
+        "model_evaluation_status": "not_evaluated"
+    },
     "dataset": {
-        "train_images": 704,
-        "validation_images": 200,
-        "test_images": 101,
-        "total_images": 1005,
+        "splits": {
+            "train": {
+                "total_images": 704,
+                "total_labels": 704,
+                "missing_labels": 0,
+                "orphan_labels": 0,
+                "empty_labels": 0,
+                "invalid_labels": 0,
+                "corrupted_images": 0,
+                "class_distribution": {
+                    "0": 705
+                }
+            },
+            "valid": {
+                "total_images": 200,
+                "total_labels": 200,
+                "missing_labels": 0,
+                "orphan_labels": 0,
+                "empty_labels": 0,
+                "invalid_labels": 0,
+                "corrupted_images": 0,
+                "class_distribution": {
+                    "0": 200
+                }
+            },
+            "test": {
+                "total_images": 101,
+                "total_labels": 101,
+                "missing_labels": 0,
+                "orphan_labels": 0,
+                "empty_labels": 0,
+                "invalid_labels": 0,
+                "corrupted_images": 0,
+                "class_distribution": {
+                    "0": 101
+                }
+            }
+        },
         "exact_duplicate_groups": 0,
-        "cross_split_duplicate_groups": 0
+        "cross_split_duplicate_groups": 0,
+        "total_images": 1005
     },
     "validation_metrics": {
         "precision": 1.0,
         "recall": 1.0,
         "map50": 1.0,
         "map50_95": 0.774,
+        "total_images": 200,
         "source": "Existing training notebook",
         "rounded": true
     },
     "test_metrics": {
-        "precision": null,
-        "recall": null,
-        "f1_score": null,
-        "map50": null,
-        "map50_95": null,
         "status": "not_evaluated"
     },
-    "unit_tests": {
-        "total": 15,
-        "passed": 15,
-        "failed": 0,
-        "source": "Previous pytest run"
+    "ocr_metrics": {
+        "status": "not_evaluated"
+    },
+    "end_to_end_metrics": {
+        "status": "not_evaluated"
+    },
+    "benchmark": {
+        "status": "not_evaluated"
     }
 }
