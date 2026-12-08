@@ -21,6 +21,7 @@ kernel.errors.txt
 .ipynb_checkpoints/
 *.log
 
+
 .pytest_cache/
 .coverage
 htmlcov/
