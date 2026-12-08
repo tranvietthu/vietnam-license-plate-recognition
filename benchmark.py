@@ -1,4 +1,5 @@
 import time
+
 import cv2
 import numpy as np
 from ultralytics import YOLO
@@ -9,12 +10,12 @@ MODELS = {
     "OpenVINO": "weights/best_openvino_model",
 }
 
+
 def run_benchmark(image_path: str = None, runs: int = 30, warmup: int = 5):
     if image_path:
         img = cv2.imread(image_path)
     else:
         img = None
-
 
     if img is None:
         img = np.random.randint(0, 255, (640, 640, 3), dtype=np.uint8)
@@ -38,6 +39,7 @@ def run_benchmark(image_path: str = None, runs: int = 30, warmup: int = 5):
         avg_ms = (elapsed / runs) * 1000
         fps = runs / elapsed
         print(f"{name:<18} | {avg_ms:<18.2f} | {fps:<10.2f}")
+
 
 if __name__ == "__main__":
     run_benchmark(image_path="assets/img1.png")

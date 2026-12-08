@@ -1,17 +1,13 @@
-
 import argparse
 import hashlib
 import json
 import math
+from collections import Counter, defaultdict
 from pathlib import Path
-from collections import defaultdict, Counter
 
 from PIL import Image
 
-
-IMAGE_EXTENSIONS = {
-    ".jpg", ".jpeg", ".png", ".bmp", ".webp"
-}
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 
 def calculate_hash(path):
@@ -52,9 +48,7 @@ def validate_label(path, num_classes):
             if not 0 <= class_id < num_classes:
                 raise ValueError("Invalid class ID")
 
-            if not all(
-                math.isfinite(v) for v in (x, y, w, h)
-            ):
+            if not all(math.isfinite(v) for v in (x, y, w, h)):
                 raise ValueError("Non-finite coordinates")
 
             if not (0 <= x <= 1 and 0 <= y <= 1):
@@ -83,9 +77,9 @@ def validate_dataset(root, num_classes):
             continue
 
         images = sorted(
-            path for path in image_dir.iterdir()
-            if path.suffix.lower() in IMAGE_EXTENSIONS
-            and path.is_file()
+            path
+            for path in image_dir.iterdir()
+            if path.suffix.lower() in IMAGE_EXTENSIONS and path.is_file()
         )
 
         labels = list(label_dir.glob("*.txt"))
@@ -120,9 +114,7 @@ def validate_dataset(root, num_classes):
                 result["empty_labels"] += 1
                 continue
 
-            errors, classes = validate_label(
-                label, num_classes
-            )
+            errors, classes = validate_label(label, num_classes)
 
             if errors:
                 result["invalid_labels"] += 1
@@ -136,39 +128,24 @@ def validate_dataset(root, num_classes):
         result["class_distribution"] = dict(class_counts)
         report[split] = result
 
-    duplicate_groups = [
-        splits for splits in image_hashes.values()
-        if len(splits) > 1
-    ]
+    duplicate_groups = [splits for splits in image_hashes.values() if len(splits) > 1]
 
-    leakage_groups = [
-        splits for splits in duplicate_groups
-        if len(set(splits)) > 1
-    ]
+    leakage_groups = [splits for splits in duplicate_groups if len(set(splits)) > 1]
 
     return {
         "splits": report,
         "exact_duplicate_groups": len(duplicate_groups),
         "cross_split_duplicate_groups": len(leakage_groups),
-        "total_images": sum(
-            item["total_images"]
-            for item in report.values()
-        ),
+        "total_images": sum(item["total_images"] for item in report.values()),
     }
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Validate YOLO dataset"
-    )
+    parser = argparse.ArgumentParser(description="Validate YOLO dataset")
 
-    parser.add_argument(
-        "--dataset", default="datasets"
-    )
+    parser.add_argument("--dataset", default="datasets")
 
-    parser.add_argument(
-        "--num-classes", type=int, default=1
-    )
+    parser.add_argument("--num-classes", type=int, default=1)
 
     args = parser.parse_args()
     root = Path(args.dataset)
@@ -181,10 +158,7 @@ def main():
     output = Path("reports/dataset_report.json")
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    output.write_text(
-        json.dumps(report, indent=4),
-        encoding="utf-8"
-    )
+    output.write_text(json.dumps(report, indent=4), encoding="utf-8")
 
     print(json.dumps(report, indent=4))
     print(f"\nReport saved to: {output}")

@@ -1,9 +1,6 @@
 import pytest
 
-from evaluation.text_metrics import (
-    edit_distance,
-    evaluate_text
-)
+from evaluation.text_metrics import edit_distance, evaluate_text
 
 
 def test_identical_strings():
@@ -27,10 +24,7 @@ def test_empty_prediction():
 
 
 def test_text_metrics():
-    result = evaluate_text(
-        ["ABC", "DEF"],
-        ["ABC", "DEG"]
-    )
+    result = evaluate_text(["ABC", "DEF"], ["ABC", "DEG"])
 
     assert result["exact_match_accuracy"] == 0.5
     assert result["cer"] == pytest.approx(1 / 6)

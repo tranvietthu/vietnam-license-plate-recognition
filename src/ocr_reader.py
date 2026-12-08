@@ -1,4 +1,5 @@
 import re
+
 import cv2
 import numpy as np
 from rapidocr_onnxruntime import RapidOCR
@@ -24,7 +25,17 @@ class LicensePlateOCR:
             return text
 
         # Bảng chuyển đổi lỗi OCR hay nhầm
-        char_to_digit = {"O": "0", "Q": "0", "D": "0", "I": "1", "L": "1", "Z": "2", "S": "5", "B": "8", "G": "6"}
+        char_to_digit = {
+            "O": "0",
+            "Q": "0",
+            "D": "0",
+            "I": "1",
+            "L": "1",
+            "Z": "2",
+            "S": "5",
+            "B": "8",
+            "G": "6",
+        }
         digit_to_char = {"0": "D", "1": "I", "2": "Z", "5": "S", "8": "B", "6": "G"}
 
         chars = list(text)

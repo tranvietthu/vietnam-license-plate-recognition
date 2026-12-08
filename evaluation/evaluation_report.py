@@ -1,8 +1,6 @@
-
 import json
-from pathlib import Path
 from datetime import datetime, timezone
-
+from pathlib import Path
 
 REPORT_DIR = Path("reports")
 
@@ -19,50 +17,21 @@ def load_report(filename):
 
 def generate_report():
     report = {
-        "generated_at": datetime.now(
-            timezone.utc
-        ).isoformat(),
-
-        "environment": load_report(
-            "environment.json"
-        ),
-
-        "dataset": load_report(
-            "dataset_report.json"
-        ),
-
-        "validation_metrics": load_report(
-            "validation_metrics.json"
-        ),
-
-        "test_metrics": load_report(
-            "test_metrics.json"
-        ),
-
-        "ocr_metrics": load_report(
-            "ocr_metrics.json"
-        ),
-
-        "end_to_end_metrics": load_report(
-            "end_to_end_metrics.json"
-        ),
-
-        "benchmark": load_report(
-            "benchmark_report.json"
-        )
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "environment": load_report("environment.json"),
+        "dataset": load_report("dataset_report.json"),
+        "validation_metrics": load_report("validation_metrics.json"),
+        "test_metrics": load_report("test_metrics.json"),
+        "ocr_metrics": load_report("ocr_metrics.json"),
+        "end_to_end_metrics": load_report("end_to_end_metrics.json"),
+        "benchmark": load_report("benchmark_report.json"),
     }
 
     output = REPORT_DIR / "evaluation_report.json"
 
-    output.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    output.parent.mkdir(parents=True, exist_ok=True)
 
-    output.write_text(
-        json.dumps(report, indent=4),
-        encoding="utf-8"
-    )
+    output.write_text(json.dumps(report, indent=4), encoding="utf-8")
 
     print(json.dumps(report, indent=4))
     print(f"\nReport saved to: {output}")

@@ -1,3 +1,4 @@
+
 name: Automated Unit Tests
 
 on:
@@ -22,7 +23,13 @@ jobs:
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest pytest-cov
+          python -m pip install pytest pytest-cov ruff
+
+      - name: Check code quality
+        run: python -m ruff check .
+
+      - name: Check code formatting
+        run: python -m ruff format --check .
 
       - name: Run unit tests
         run: python -m pytest tests/ -v
@@ -33,5 +40,5 @@ jobs:
           --cov=src.normalization
           --cov=evaluation.metrics
           --cov=evaluation.text_metrics
-          --cov-report=term-missing
           --cov=evaluation.benchmark_metrics
+          --cov-report=term-missing

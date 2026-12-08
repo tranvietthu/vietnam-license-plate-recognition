@@ -8,10 +8,7 @@ def calculate_benchmark_metrics(latencies_ms):
     if not values:
         raise ValueError("Latency list cannot be empty")
 
-    if any(
-        not math.isfinite(value) or value <= 0
-        for value in values
-    ):
+    if any(not math.isfinite(value) or value <= 0 for value in values):
         raise ValueError("Invalid latency value")
 
     values.sort()
@@ -27,7 +24,7 @@ def calculate_benchmark_metrics(latencies_ms):
         "min_ms": round(min(values), 4),
         "max_ms": round(max(values), 4),
         "std_ms": round(statistics.pstdev(values), 4),
-        "fps": round(1000 / mean, 4)
+        "fps": round(1000 / mean, 4),
     }
 
 
