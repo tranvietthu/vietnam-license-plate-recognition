@@ -1,0 +1,43 @@
+{
+    "splits": {
+        "train": {
+            "total_images": 704,
+            "total_labels": 704,
+            "missing_labels": 0,
+            "orphan_labels": 0,
+            "empty_labels": 0,
+            "invalid_labels": 0,
+            "corrupted_images": 0,
+            "class_distribution": {
+                "0": 705
+            }
+        },
+        "valid": {
+            "total_images": 200,
+            "total_labels": 200,
+            "missing_labels": 0,
+            "orphan_labels": 0,
+            "empty_labels": 0,
+            "invalid_labels": 0,
+            "corrupted_images": 0,
+            "class_distribution": {
+                "0": 200
+            }
+        },
+        "test": {
+            "total_images": 101,
+            "total_labels": 101,
+            "missing_labels": 0,
+            "orphan_labels": 0,
+            "empty_labels": 0,
+            "invalid_labels": 0,
+            "corrupted_images": 0,
+            "class_distribution": {
+                "0": 101
+            }
+        }
+    },
+    "exact_duplicate_groups": 0,
+    "cross_split_duplicate_groups": 0,
+    "total_images": 1005
+}
