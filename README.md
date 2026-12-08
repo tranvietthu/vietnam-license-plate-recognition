@@ -117,3 +117,10 @@ vietnam-license-plate-recognition/
 - **Image Processing:** OpenCV, NumPy
 - **Web Interface:** Streamlit, Pandas
 - **Deployment / Export:** PyTorch, ONNX, OpenVINO
+
+## Documentation
+
+- [Experimental Evaluation](docs/evaluation.md)
+- [Dataset Quality Report](reports/dataset_report.json)
+- [Experimental Environment](reports/environment.json)
+- [Evaluation Report](reports/evaluation_report.json)
